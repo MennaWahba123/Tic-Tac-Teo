@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Tic Tac Toe</title>
+    <style>
+        body{
+            
+  margin: 0;
+  height: 100vh;
+  line-height: 20px;
+  background: linear-gradient(
+    to left,
+     #C84ABf,
+    #FFA9F9, 
+    #FFF7AD
+     );
+    }
+        header{
+            font-weight: bold;
+            font-style: italic;
+            font-size: large;
+            word-spacing: 3px;
+            text-align: left;
+            text-decoration:underline;
+            text-indent: 20px;
+            color:#FF2828;
+        }
+          .hi{
+            margin-left: 50px;
+            font-family:Arial, Helvetica, sans-serif;
+            font-style: bold;
+            font-size: 20px;
+            font-style: normal;
+            color: #9a3d04;
+            text-shadow: 2px 2px 4px #FF2828;
+            padding-top:20px;
+          }
+         .o{
+            color: rgb(15, 15, 176);
+            text-shadow: 2px 2px 4px rgb(0, 0, 0);
+            margin-left: 20px;
+            font-weight:bold;
+            padding-right: 10px;
+         }
+         .x{
+             color: rgb(255, 0, 0);
+            text-shadow: 2px 2px 4px rgb(0, 0, 0);
+            padding-left: 10px;
+            font-weight:bold;
+         }
+         .gamerule{
+            font-weight:bold;
+            font-style: italic;
+            font-size: 30px;
+            color:#FF2828;
+         }
+         .gamerules{
+             margin-left: 50px;
+            font-family:Arial, Helvetica, sans-serif;
+            font-style: bold;
+            font-size: 20px;
+            text-align: justify;
+            font-style: normal;
+            color: #9a3d04;
+            text-shadow: 2px 2px 4px #FF2828;
+            padding-top:-10px;
+         }
+         .next{
+           text-align: center;
+          padding: 20px 30px;
+           margin: 50px;
+           margin-left: 500px;
+           border-radius: 30px;
+           border: 2px solid rgb(212, 100, 196) ;
+           background-color: rgb(25, 130, 205);
+           color:white;
+           font-weight: bold;
+           cursor: pointer;
+           transition: 1s;
+         }
+         .next:hover{
+            background-color: azure;
+           border: 2px solid rgb(25, 130, 205) ;
+           color:rgb(212, 100, 196);
+         }
+         #menu{
+          display:none;
+         }
+         .menu-btn {
+  display: block;        
+  padding: 15px 30px;
+  border-radius: 25px;
+  border: 2px solid #5555b7;
+  background-color: #ec729c;
+  color: white;
+  font-size: 18px;
+  justify-content: center;
+  margin-left:30rem ;
+   margin-top: 100px;
+   padding-top:-50px;
+   cursor: pointer;
+   transition: 1s;
+         }
+    #btn-menu{
+        margin-left:32rem;
+        cursor: pointer;
+        transition: 1s;
+    }
+     .menu-btn:hover{
+           background-color: azure;
+           border: 2px solid rgb(25, 130, 205) ;
+           color:rgb(212, 100, 196);
+     }
+     #game{
+      display: none;
+     }
+     #game table {
+  border-collapse:collapse;   
+  margin-left:25rem;
+  margin-top:10rem;
+  background-color: #9191c9;
+     }
+.cell {
+  width: 100px;
+  height: 100px;
+  border: 5px solid #5f5fce;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.cell:hover {
+  background-color: #ec729c;
+  transform: scale(1.05);
+}
+    .btngroup {
+  display: flex;
+  justify-content: center;  
+  gap: 15px;                
+  margin-top: 20px;  
+  margin-right:150px;     
+}
+
+.btngroup button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: 2px solid rgb(212, 100, 196);
+  border-radius: 25px;
+  background-color:rgb(25, 130, 205);
+  color:white ;
+  cursor:pointer ;
+  transition:0.3s ;
+}
+
+.btngroup button:hover {
+  background-color:azure;
+  color:rgb(212, 100, 196);
+}
+.home{
+  padding: 20px 30px 20px 30px;
+  margin-left: 100px;
+  margin-bottom: -300px;
+   border: 2px solid rgb(212, 100, 196);
+  border-radius: 25px;
+  background-color:rgb(25, 130, 205);
+  color:white ;
+  cursor:pointer ;
+  transition:0.3s ;
+}
+.home:hover {
+  background-color:azure;
+  color:rgb(212, 100, 196);
+}
+  #win{
+     text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: #222;
+  margin-top: 100px; 
+  margin-right: 185px;
+  }
+ </style>
+ </head>
+ <body>
+    <section id="beginning">
+     <header><h1>**Tic Tac Toe**</h1></header>
+     <p class="hi">Welcome to the XO Game ! Get ready to enjoy a fun and classic Tic Tac Toe challenge &#127918;.</p>
+   <h3 class="gamerule"><span class="o">O</span>Game Rules<span class="x">X</span></h3>
+    <div class="gamerules"> 
+       <h5>1.The game is played on a 3 × 3 grid.</h5> 
+        <h5>2.Player X always goes first.</h5>
+        <h5>3.Players take turns placing their symbol (X or O) in an empty square.</h5>
+        <h5>4.The first player to get 3 in a row (horizontally, vertically, or diagonally) wins.</h5>
+        <h5>5.If all 9 squares are filled and no one has 3 in a row, the game ends in a draw.</h5>
+     </div>
+     <button class="next">Next</button>
+    </section>
+    <section id="menu">
+       <button class="menu-btn" id="friend">Vs Friend👩🏼‍🤝‍🧑🏼👩🏻‍🤝‍🧑🏻</button>
+       <button class="menu-btn" id="computer">Vs Computer💻</button>
+      <button class="menu-btn" id="btn-menu">Play🎮</button>
+    </section>
+    <section id="game">
+      <button class="home">Home</button>
+      <div id="win"></div>
+      <table>
+        <tbody>
+        <tr>
+          <td class="cell"></td>
+          <td class="cell"></td>
+          <td class="cell"></td>
+         
+        </tr>
+          <tr>
+           <td class="cell"></td>
+          <td class="cell"></td>
+          <td class="cell"></td>
+         
+        </tr>
+          <tr>
+           <td class="cell"></td>
+          <td class="cell"></td>
+          <td class="cell"></td>
+        </tr>
+        </tbody>
+        </table>
+        <div class="btngroup">
+       <button class="back">back to menu</button>
+       <button class="resetbtn">reset↩</button> 
+       </div>
+    </section>
+    <script>
+     const section1 = document.getElementById("beginning");
+const section2 = document.getElementById("menu");
+const section3 = document.getElementById("game");
+const nextbtn = document.querySelector(".next");
+const playbtn = document.querySelector("#btn-menu");
+const computerbtn = document.getElementById("computer");
+const friendbtn = document.getElementById("friend");  
+const cells = document.querySelectorAll(".cell");
+const resetbtn = document.querySelector(".resetbtn");
+const backbtn = document.querySelector(".back");
+ let player1="player1";
+ let player2="player2";
+ let name="name";
+let currentPlayer = 'X';
+let board = Array(9).fill(null);  
+let mode = null;
+let isThinking = false;
+
+nextbtn.addEventListener("click", () => {
+  section1.style.display = "none";
+  section2.style.display = "block";
+});
+
+friendbtn.addEventListener("click", () => {
+  mode = "friend";
+  player1=prompt("player1 name:");
+  player2=prompt("player2 name:")
+  resetBoard();
+});
+
+computerbtn.addEventListener("click", () => {
+  mode = "computer";
+  name=prompt("player name:");
+  alert("Hi"+" "+ name +" "+"Let's start playing!");
+  resetBoard();
+});
+playbtn.addEventListener("click", () => {
+  if(mode==null){
+    alert("⚠please choose mood");
+  }
+  else{
+  section2.style.display = "none";
+  section3.style.display = "block";
+  }
+});
+backbtn.addEventListener("click", () => {
+  section3.style.display = "none";
+  section2.style.display = "block";
+  mode=null;
+});
+
+ 
+resetbtn.addEventListener("click", resetBoard);
+
+function resetBoard() {
+  board = Array(9).fill(null);
+  cells.forEach(c => c.textContent = '');
+  currentPlayer = 'X';
+  isThinking = false;
+  document.getElementById("win").textContent="";
+}
+
+cells.forEach((cell, index) => {
+  cell.addEventListener("click", () => {
+    if (board[index] !== null) return;       
+    if (!mode) return;                       
+    if (isThinking) return;                 
+    if (mode === 'friend') {
+      board[index] = currentPlayer;
+      cell.textContent = currentPlayer;
+       checkwinner();
+      if (currentPlayer === 'X') {
+      currentPlayer = 'O';
+       } else {
+        currentPlayer = 'X';
+          }
+        }
+      else if (mode === 'computer') {
+      board[index] = 'X';
+      cell.textContent = 'X';
+      isThinking = true;
+      setTimeout(() => {
+        computerMove();
+        isThinking = false;
+        chickwinnercompfunc()
+      }, 300);
+      
+    }
+  });
+});
+function computerMove() {
+     let emptyIndices = [];
+  for (let i = 0; i < board.length; i++) {
+    if (board[i] === null) emptyIndices.push(i);
+  }
+
+  if (emptyIndices.length === 0) return;
+
+  let randomIndex = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+  board[randomIndex] = 'O';
+  cells[randomIndex].textContent = 'O';
+  }
+
+const home=document.querySelector(".home").addEventListener("click",()=>{
+section3.style.display="none";
+section1.style.display="block";
+mode=null;
+});
+function checkwinner(){
+  let winner=[
+    [0,1,2],[3,4,5],[6,7,8]
+    ,[0,3,6],[1,4,7],[2,5,8]
+    ,[0,4,8],[2,4,6]
+  ]
+    for(let [a,b,c] of winner){
+  if(board[a] === 'X' && board[b] === 'X' && board[c] === 'X') {
+      document.getElementById("win").textContent = player1 +" "+ "Wins 🎉";
+      return;
+    }
+
+    
+    if (board[a] === 'O' && board[b] === 'O' && board[c] === 'O') {
+      document.getElementById("win").textContent = player2+" "+"Wins 🎉";
+      return;
+    }
+    }
+ 
+  if (!board.includes(null)) {
+    document.getElementById("win").textContent = "It's a Tie 🤝";
+  }
+}
+function chickwinnercompfunc(){
+  let winnercompfunc=[
+    [0,1,2],[3,4,5],[6,7,8]
+    ,[0,3,6],[1,4,7],[2,5,8]
+    ,[0,4,8],[2,4,6]
+  ]
+    for(let [a,b,c] of winnercompfunc){
+  if(board[a] === 'X' && board[b] === 'X' && board[c] === 'X') {
+      document.getElementById("win").textContent = name +" "+ "Wins 🎉";
+      return;
+    }
+
+    
+    if (board[a] === 'O' && board[b] === 'O' && board[c] === 'O') {
+      document.getElementById("win").textContent = "computer Wins 🎉";
+      return;
+    }
+    }
+ 
+  if (!board.includes(null)) {
+    document.getElementById("win").textContent = "It's a Tie 🤝";
+  }
+}
+
+
+    </script>
+</body> 
+</html> 
